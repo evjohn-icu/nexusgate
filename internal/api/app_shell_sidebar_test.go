@@ -142,19 +142,19 @@ func TestShellCSSSidebarLayout(t *testing.T) {
 }
 
 // TestShellSidebarServedOnEveryPage verifies the sidebar markup (not just the
-// CSS anchor) survives the injection and branding pass on every page constant.
+// CSS anchor) survives shell injection on every page constant.
 func TestShellSidebarServedOnEveryPage(t *testing.T) {
 	pages := []string{libraryIndexHTML, progressHTML, providersHTML, settingsHTML, workersPageHTML, tagsHTML, repurposeWorkspaceHTML, libraryRootsHTML, setupHTML, workerSetupPageHTML, collectionsHTML}
 	for _, page := range pages {
-		served := brandedPage(shelledPage(page, localeZhCN))
+		served := shelledPage(page, localeZhCN)
 		if !strings.Contains(served, `<aside class="shell-sidebar" data-app-shell>`) {
 			t.Fatal("shelled page lost the sidebar aside")
 		}
 		if !strings.Contains(served, `id="status-providers"`) {
 			t.Fatal("shelled page lost the status cells")
 		}
-		if !strings.Contains(served, `<span class="brand">Re<i>:</i>Footage</span>`) {
-			t.Fatal("shelled page lost the branded brand span")
+		if !strings.Contains(served, `<span class="brand">NexusGate</span>`) {
+			t.Fatal("shelled page lost the NexusGate brand span")
 		}
 		if strings.Index(served, "<body") > strings.Index(served, `class="shell-sidebar"`) {
 			t.Fatal("sidebar is not the first element inside body")

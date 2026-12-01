@@ -1,197 +1,151 @@
-# Re:Footage
+# NexusGate
 
-**你有几个 T 的素材，但什么都找不到。这东西是来解决这件事的。**
+**搜索你的视频素材库，直接找到镜头和时间码。**
 
-[English → README.md](README.md)
+[English](README.md) · [快速开始](#快速开始) · [本地模型](docs/v1.5/inference.md) · [MCP 接入](plugins/claude/README.md)
 
-`Re:Footage` 是产品名；`nexusgate` 是二进制、模块路径和配置命名空间。
+NexusGate 为硬盘和 NAS 上的视频建立镜头级索引。你可以按画面描述、说过的话，
+或者一张参考图找素材，直接预览命中的时间段。
 
----
+它以自托管 Hub 运行，提供浏览器界面、命令行、HTTP API 和只读 MCP 服务。
+**原始素材保持原位、只读访问**；数据库、缩略图和代理片保存在独立的数据目录。
 
-## 问题在哪
+> **当前处于 Alpha 阶段**，面向本机或可信内网使用。
+> 模型能力需要单独配置；默认 Docker 镜像不包含模型权重和本地推理运行环境。
 
-你的硬盘或者 NAS 上躺着好几年的素材。`DJI_0284.MP4`、`A001_C007.mov`、
-`IMG_4471.MOV`。你记得里面有个不错的日落航拍，但找它意味着在文件夹里拖四十分钟
-进度条——最后多半是放弃，重新去拍一条。
+## 可以做什么
 
-文件名不告诉你片子里有什么，文件夹也不会。唯一能告诉你的办法是看一遍。
+| 需求 | 使用方式 |
+| --- | --- |
+| 按内容找镜头 | 检索已索引的镜头描述、转录稿和元数据，返回来源及起止时间。 |
+| 用参考图找镜头 | 上传图片，检索已索引的视觉向量。需要开启视觉索引并配置推理环境。 |
+| 找到说过某句话的位置 | 检索带时间戳的转录稿，定位对应片段。需要配置语音识别（ASR）。 |
+| 浏览大量素材 | 使用缩略图、代理片、元数据筛选、收藏夹和保存的视图。 |
+| 让 AI 助手检索 | 通过 MCP 获取镜头、时间线、素材详情和转录稿。 |
+| 把处理放到另一台机器 | 将 Worker 配对到 Hub，执行转码及明确授权的推理任务。 |
 
-## 它做什么
+例如，按画面描述搜索后，可以得到这样的定位结果（格式示意，非实测成绩）：
 
-它替你把素材看一遍——**只看一遍**——然后记住。
+```text
+搜索：日落时的海岸线
 
-它读你现有的文件夹（**从不往里写任何东西**），把每条片子切成镜头，建一个能到
-单个镜头粒度的索引。然后你用大白话问，它把片子**和时间码**一起给你：
-
+旅行/DJI_0284.MP4     00:12–00:24
+空镜/A001_C007.mov    01:47–02:03
 ```
-"航拍拉远，海岸线，日落"
-→ 旅行/DJI_0284.MP4     00:12–00:24    ← 是那个镜头，不只是那个文件
-→ 空镜/A001_C007.mov    01:47–02:03
-```
 
-全部跑在你自己的机器上。素材一个字节都不出门。
+检索得分用于排序，不等于确定性。结构化检索还会给出 `confirmed`（已确认）、
+`possible`（可能）、`unknown`（未知）等证据状态。
 
-**具体给你的东西：**
+## 模型与隐私
 
-- **镜头级检索** —— 画面里有什么、说了什么、元数据，三路一起找。而且带一道
-  证据闸：把「这条排名高」和「这条确实有你要的东西」分开。**没把握它会说
-  「未知」，不会瞎猜。**
-- **代理片和缩略图** —— 只生成一次。哪怕原片是 16 GB 的 ProRes 躺在机械盘上，
-  翻库也是秒开。
-- **语音转写** —— 按完整短语检索，不是松散关键词。
-- **浏览器界面、命令行、HTTP API、MCP 服务** —— 你用哪个都行。
+Hub 和索引运行在你自己的设备上。**数据是否发送到外部，取决于你启用的模型服务。**
+云端服务可能接收任务所需的视频片段、抽帧、音频或文本。如果这些数据必须留在自有
+设备上，请使用本地模型服务和本地推理环境。
 
-## 它不是什么
+| 配置方式 | 可用能力 |
+| --- | --- |
+| 不配置模型服务 | 文件扫描、元数据、缩略图、代理片和素材浏览。依赖模型的分析任务需要配好对应服务后才能完成。 |
+| 配置模型服务 | 按启用的能力提供语音转写、画面描述、文本向量等；支持本地端点和云端服务。 |
+| 配置可选的本地推理 | 为以图搜镜头生成视觉向量，并支持音频向量、声音事件和说话人分离。需安装运行环境与对应权重，再逐项开启。 |
 
-先把话说清楚，不然浪费你一晚上：
+模型服务在 `/providers` 页面配置。本地模型的安装步骤、支持范围及运行要求见
+[本地推理指南](docs/v1.5/inference.md)和[模型矩阵](docs/v1.5/model-matrix.md)。
+本地推理任务默认关闭。
 
-- **这是 alpha。** 能用，但没做完，而且还会变。
-- **别把它暴露到公网。** 它是给你自己的机器或者可信内网用的。真在容器里配出
-  那种不安全的组合，Hub 会直接拒绝启动。
-- **聪明的那部分需要模型服务。** 扫描、代理片、缩略图、元数据检索、镜头切分
-  全是本地的。语音转写和画面理解要调你自己配的服务商——或者你自己跑的本地模型。
-  一个都不配也能用：你仍然得到一个能翻、去过重、有代理片的素材库，只是没有
-  语义检索。
-- **它不是剪辑软件**，也不是素材管理器。它负责**找到**。剩下的交给你的 NLE，
-  时间线导出是给这个用的。
+## 快速开始
 
----
+### Docker Compose
 
-## 安装
+需要 Git 和带 Compose v2 的 Docker。以下命令使用 POSIX shell；Windows 用户可在
+已启用 Docker Desktop 集成的 WSL 中执行。
 
-### Docker —— 最短路径，什么都不用装
+建议先选一个小目录，确认处理耗时和模型费用，再索引整个素材库。
 
 ```bash
-git clone https://github.com/evjohn-icu/nexusgate.git && cd nexusgate
-NEXUSGATE_MEDIA_ROOT=/你的/素材目录 docker compose up -d --build hub
+git clone https://github.com/evjohn-icu/nexusgate.git
+cd nexusgate
+
+# 后续 Compose 命令也需要这个变量，请在同一个 shell 中执行。
+export NEXUSGATE_MEDIA_ROOT="/你的/素材目录绝对路径"
+docker compose up -d --build hub
 ```
 
-镜像内部自己编译 Go，也自带 FFmpeg 和 exiftool，所以前置条件的完整清单就是：
-Docker。**Windows 上这也是最短的一条路。**
+构建过程包含 FFmpeg、ffprobe 和 ExifTool。素材以只读方式挂载到容器内的
+`/media/library`；Hub 数据持久保存在 `nexusgate-data` Docker 卷中。
+默认端口仅供 Docker 宿主机本机访问。
 
-你的素材在容器里的路径是 `/media/library`——下面加素材目录的时候填**这个**，
-不是宿主机路径。
+1. 在宿主机打开 **[https://127.0.0.1:8787](https://127.0.0.1:8787)**。
+   Hub 首次启动会生成自签证书；浏览器信任该证书前会显示证书警告。
+2. 在本机读取管理员令牌，并在浏览器提示管理员登录时输入：
 
-### 从源码构建
+   ```bash
+   docker compose exec hub cat /var/lib/nexusgate/admin-token
+   ```
+
+3. 打开 `/providers`，配置需要的视频理解、语音识别等能力。
+   以图搜镜头还需要完成[可选的推理配置](docs/v1.5/inference.md)。
+4. 打开 `/library-roots`，添加 **`/media/library`** 并发起扫描。
+   这里填写容器内路径，而非宿主机路径。
+5. 在 `/progress` 查看处理进度，随后回到首页（`/`）浏览和搜索。
+   对应索引任务完成后，相关内容才可检索。
+
+扫描也会启动队列处理。首次处理需要读取原片、生成代理片，大库可能花费较长时间并
+占用较多缓存空间。后续扫描会跳过大小和修改时间均未变化的文件的指纹计算。
+
+停止 Hub 并保留数据：
 
 ```bash
-git clone https://github.com/evjohn-icu/nexusgate.git && cd nexusgate
+docker compose down
+```
+
+### 从源码运行
+
+需要 [go.mod](go.mod) 指定的 Go 工具链，以及 `PATH` 中可用的 `ffmpeg` 和
+`ffprobe`。ExifTool 可选，用于补充拍摄元数据。
+以下命令在已克隆的仓库中执行，使用 POSIX shell：
+
+```bash
 go build -o nexusgate ./cmd/nexusgate
-```
-
-你需要：
-
-| | |
-|---|---|
-| **Go** | 1.25.5 —— 这行字要是过时了，以 `go.mod` 为准 |
-| **ffmpeg / ffprobe** | 任何较新的版本都行。想要读取限速则需要 5.1+（`-readrate` 在那之前不存在；老版本会跳过这一个设置并告警，而不是让每次转码都失败） |
-| **exiftool** | 可选。没有它，拍摄元数据就只剩 ffprobe 能读出来的那些 |
-
-不需要数据库服务，没有 Web 框架，没有前端构建步骤。九个直接依赖，全在
-`go.mod` 里。
-
----
-
-## 第一次跑
-
-```bash
 export NEXUSGATE_DATA_DIR="$PWD/.nexusgate-data"
 
-./nexusgate doctor                     # 缺什么？先按它说的修
-./nexusgate root add /你的/素材目录     # 只读。绝不往那里写任何东西
-./nexusgate root list                  # 抄下它打印的 root id
-./nexusgate root scan <root-id>        # 遍历、算指纹，然后开始处理
-./nexusgate serve                      # 起在 https://127.0.0.1:8787
+./nexusgate doctor
+./nexusgate serve
 ```
 
-然后打开浏览器界面。
+打开相同的 HTTPS 地址，按上面的浏览器步骤操作。管理员令牌位于
+`$NEXUSGATE_DATA_DIR/admin-token`；添加素材目录时，填写本机或已挂载 NAS 的
+实际路径。扫描前先解决 `doctor` 报告的必要检查项。
 
-**关于 `root scan` 得说一句，第一次跑的人都会被吓到。** 它会先遍历你的库，
-然后在**同一条命令里**把整个处理队列抽干。50 个片子的库是几分钟的事；
-5000 个片子的 NAS 是**一整夜**的活——它要把每个文件都过一遍网络，还要给每个
-转一条代理片。**Ctrl-C 是安全的**：已经做完的不会重做，下次接着上次的进度跑。
-盯着它打印的 `queued=`，那才是它真正创造出来的工作量。
+命令行也支持 `root add`、`root list` 和 `root scan`。
+不需要独立数据库服务或前端构建。
 
-之后的扫描很快。大小和 mtime 都没变的文件不会被重读。
+## 接入 AI 助手
 
-所有东西都在 `$NEXUSGATE_DATA_DIR` 底下——数据库、缓存、令牌。**删掉那个目录
-就是重置。** 你的素材不受影响，因为从头到尾就没往它旁边写过东西。
+构建 `nexusgate-mcp` 后，按 [Claude Code 插件说明](plugins/claude/README.md)
+或 [MCP 配置示例](skills/nexusgate/mcp/.mcp.json.example)连接 Hub。
+使用 HTTPS 时，需要配置 Hub 启动日志中打印的证书指纹。
 
-### 两个令牌
+MCP 提供六个只读工具：`inspect_library`、`search_shots`、`get_shot`、
+`get_asset`、`get_timeline` 和 `get_transcript`。
+独立的 [Agent Skill](skills/nexusgate/SKILL.md) 通过 HTTP API 支持素材调研和方案
+起草；方案审批由管理员完成。
 
-Hub 第一次启动会生成两个凭据，都是数据目录里的 `0600`：
+给助手使用 `agent-token`，由 Hub 管理员保管具有管理和写入权限的 `admin-token`。
+两者均保存在 Hub 数据目录中。
 
-- **`admin-token`** —— 完全控制权，是你的。**别给 agent**，别写进 Worker 配置，
-  别放进浏览器存储。
-- **`agent-token`** —— 只读 + 起草。**这个才是给助手的那个。**
+## 文档
 
-在可信内网里，读操作完全不需要令牌，写操作需要。从别的网络来，两者都需要。
-
----
-
-## 让 agent 帮你装
-
-这个仓库是**照着「会被 coding agent 读」来写的**，装它正好是适合交给 agent 的活。
-
-```bash
-git clone https://github.com/evjohn-icu/nexusgate.git && cd nexusgate
-claude   # 或者任何能读文件、能执行命令的 coding agent
-```
-
-然后大意这么跟它说：
-
-> 把这个跑起来，素材在 `/我的/素材目录`。先读 `CLAUDE.md`，然后跑
-> `nexusgate doctor`，把它报的问题都修掉再开始扫描。
-
-**为什么这条路真的成立、而不是噱头**：仓库根目录的 `CLAUDE.md` 是一份真正的
-架构文档——分层图、流水线、以及那些一碰就坏的不变式。而 `nexusgate doctor`
-是**照着「让人照它去做」写的**：它会点名缺的二进制、错的目录权限、那个密钥
-始终没解析成功的服务商。这两样加起来，agent 手里就有了把你从 clone 送到
-「Hub 跑起来了」所需要的全部东西，你不用先去学一遍命令行。
-
-也把话说清楚：**这里没有安装脚本。** agent 读的是跟你一样的文档，跑的是跟你
-一样的命令。你买到的是「不用自己动手」，不是别的。
-
-**有两件事要交代它。** 给它 **agent 令牌**，不是 admin 那个。以及——它要是
-提议把 Hub 开到公网上，拒绝。
-
-## 装完之后怎么跟 agent 配合
-
-库建好之后，助手可以替你在里面找东西。
-
-**MCP** —— `cmd/nexusgate-mcp` 用 stdio 说 MCP，暴露**六个只读工具**：
-`inspect_library`、`search_shots`、`get_shot`、`get_asset`、`get_timeline`、
-`get_transcript`。它是你 Hub 的一个**很薄的 HTTP 客户端**：不持有数据库句柄，
-也碰不到你的媒体文件。示例配置在 `skills/nexusgate/mcp/.mcp.json.example`，
-`plugins/claude` 下还有一个现成的 Claude Code 插件。
-
-**Agent Skill** —— `skills/nexusgate/SKILL.md` 是一份带版本的契约，用于素材调研：
-找可复用的镜头、取镜头证据、起草方案。它动手之前会先调
-`GET /api/v1/agent/capabilities`，那个接口会声明哪些事出界——方案审批、跑流水线、
-服务商密钥、原始媒体路径。**这个声明是由路由本身强制的，不是写在提示词里的承诺。**
-
-**审批权永远在人手里。** agent 可以起草方案，但**批不了**。
-
----
-
-## 再往下
-
-上面全是短版本。需要更多的时候：
-
-| | |
-|---|---|
-| **NAS 和网络共享** | 浏览器界面里有引导式挂载向导，按你的平台生成确切的挂载命令——Linux、macOS、Windows、Unraid——另外还会直接给出 Docker Compose 的具名卷定义 |
-| **模型服务商** | 在浏览器 `/providers` 里配。密钥加密存储，**绝不出现在数据库、API、日志或错误信息里** |
-| **分布式处理** | 把 Worker 节点配对到 Hub，让转码跑在有显卡的那台机器上——见 `docs/v0.31-deployment.md` |
-| **磁盘负载** | 低峰时段窗口、读取限速、缓存容量上限，免得一次扫描把你的 NAS 占满几个小时 |
-| **架构** | `CLAUDE.md` —— 分层图、流水线，以及动手改之前值得知道的那些不变式 |
-| **其它一切** | `docs/` —— 部署、检索架构、各版本发布说明 |
-
-## 参与开发
-
-读 `CONTRIBUTING.md`。短版本：依赖规则是认真的（九个直接依赖，**加一个是要讨论的**），
-并且 `go test ./...` 和 `gofmt -l .` 必须干净。
+| 主题 | 入口 |
+| --- | --- |
+| 本地模型、安装与推理 Worker | [推理运维](docs/v1.5/inference.md) · [模型矩阵](docs/v1.5/model-matrix.md) |
+| NAS 和网络共享 | [挂载指南](docs/v0.20-nas-mounting.md) |
+| Docker、GPU 和 Unraid | [GPU 部署](docs/v0.19-gpu-docker-unraid.md) · [Unraid](deploy/unraid/README.md) |
+| 检索排序与证据 | [搜索架构](docs/search-architecture.md) |
+| AI 助手集成 | [Claude Code 插件](plugins/claude/README.md) · [MCP 使用](skills/nexusgate/references/mcp-usage.md) |
+| 变更记录 | [Changelog](CHANGELOG.md) |
+| 参与开发 | [贡献指南](CONTRIBUTING.md) |
 
 ## 许可
 
-Apache-2.0，见 `LICENSE`。
+[Apache-2.0](LICENSE)。第三方组件及各模型分别适用其对应许可，见
+[第三方声明](THIRD-PARTY-LICENSES)和模型文档。

@@ -1,6 +1,6 @@
 # Security Policy
 
-Re:Footage (`nexusgate`) holds third-party provider API keys in an encrypted
+NexusGate holds third-party provider API keys in an encrypted
 local store, serves an administrator-token-protected HTTP API, and pairs remote
 Worker nodes over TLS with certificate fingerprint pinning. Those three things
 are where the interesting bugs are, so this document is specific about them

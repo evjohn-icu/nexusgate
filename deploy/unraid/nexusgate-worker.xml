@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  Community Applications template for a NexusGate (Re:Footage) Worker, GPU
+  Community Applications template for a NexusGate Worker, GPU
   variant. Install nexusgate-hub.xml first and pair against it: this
   container's worker.json only exists after enrollment succeeds, and without
   it `nexusgate worker run` exits immediately (see the Overview below).
@@ -19,7 +19,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/evjohn-icu/nexusgate</Support>
   <Project>https://github.com/evjohn-icu/nexusgate</Project>
-  <Overview>Re:Footage (nexusgate) Worker —— GPU 加速版本，只负责执行 FFmpeg 转码/生成缩略图等 derive 工作，不持有数据库，也打不开 Hub 的 SQLite 文件。
+  <Overview>NexusGate Worker —— GPU 加速版本，只负责执行 FFmpeg 转码/生成缩略图等 derive 工作，不持有数据库，也打不开 Hub 的 SQLite 文件。
 
 【前提】必须先安装并启动 nexusgate-hub 模板，并在 Hub 的 /workers 页面生成一次性配对 Token 和 Hub 证书指纹（详见 nexusgate-hub.xml 的说明）。
 

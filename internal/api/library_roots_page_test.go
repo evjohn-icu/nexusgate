@@ -165,7 +165,7 @@ func TestLibraryRootsPageI18nHasNoHardcodedChinese(t *testing.T) {
 // about the reconciliation pause — the scan service's gate, echoed here — and
 // the preserved "last healthy" time MarkRootUnavailable never clears.
 func TestLibraryRootsPageShowsRootHealthSection(t *testing.T) {
-	body := brandedPage(shelledPage(libraryRootsHTML, localeZhCN))
+	body := shelledPage(libraryRootsHTML, localeZhCN)
 	for _, marker := range []string{
 		"[[i18n:roots.healthTitle]]",
 		"[[i18n:roots.loadingHealth]]",

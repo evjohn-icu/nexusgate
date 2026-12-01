@@ -35,10 +35,8 @@ func shelledPage(page string, loc locale) string {
 	return page
 }
 
-// shellHeaderHTML builds the shared sidebar for one locale. The brand span
-// keeps the exact text brandedPage rewrites, so Re:Footage branding applies
-// to every page through the existing mechanism; the product mark and the
-// LOCAL FOOTAGE INDEX tagline are brand copy and stay untranslated. All other
+// shellHeaderHTML builds the shared sidebar for one locale. The NexusGate
+// product mark and LOCAL FOOTAGE INDEX tagline stay untranslated. All other
 // labels are [[i18n:shell.*]] markers that serveLocalizedPage resolves with
 // the selected catalog. The locale selector's option values are the canonical
 // tags (asserted by the browser smoke), and the current locale is preselected.

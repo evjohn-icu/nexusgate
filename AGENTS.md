@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-Go monorepo for Re:Footage / `nexusgate`.
+Go monorepo for NexusGate.
 
 - `cmd/` contains the Hub CLI, MCP client, evaluation tools, and fixtures.
 - `internal/domain` holds pure domain types; `internal/app` contains use cases and the pipeline.

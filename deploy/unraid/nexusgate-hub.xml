@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  Community Applications template for the NexusGate (Re:Footage) Hub, GPU
+  Community Applications template for the NexusGate Hub, GPU
   variant. Install this one first: the Worker template
   (nexusgate-worker.xml) needs a running, paired Hub before it can start.
 
@@ -20,7 +20,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/evjohn-icu/nexusgate</Support>
   <Project>https://github.com/evjohn-icu/nexusgate</Project>
-  <Overview>Re:Footage (nexusgate) Hub —— GPU 加速版本。Hub 是唯一持有 SQLite 数据库、HTTPS API 与浏览器界面的角色；原始素材始终只读挂载，NexusGate 绝不写入源文件。
+  <Overview>NexusGate Hub —— GPU 加速版本。Hub 是唯一持有 SQLite 数据库、HTTPS API 与浏览器界面的角色；原始素材始终只读挂载，NexusGate 绝不写入源文件。
 
 【部署顺序：先 Hub，后 Worker】
 1. 先启动本 Hub 容器。首次启动会在数据目录下生成自签名证书和管理员令牌 admin-token（权限 0600），浏览器打开 WebUI 时会看到自签名证书警告，属于预期行为，接受一次即可。

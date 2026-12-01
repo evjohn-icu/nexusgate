@@ -189,5 +189,5 @@ func TestShellLabsGroupLocalized(t *testing.T) {
 func serveShellHeaderFor(loc locale) string {
 	page := shelledPage("<html><body><!--SHELL_HEADER--></body></html>", loc)
 	page = catalogs[loc].resolveMarkers(page)
-	return brandedPage(page)
+	return page
 }

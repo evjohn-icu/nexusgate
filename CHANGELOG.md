@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The product name is NexusGate across the browser UI, CLI, documentation,
+  and Unraid templates, matching the repository and configuration namespace.
+  The bilingual README now documents model data flows and the complete
+  Docker onboarding sequence.
 - Windows Worker enrollment validates the destination before redeeming its
   pairing token. Hub administrators grant inference and model maintenance
   during pairing, and Workers need an attestation for the exact locked model
@@ -1483,7 +1487,7 @@ local-first footage retrieval and selection engine：**召回可以大胆，
 ## v0.26.0-alpha — 2026-08-08（检索基准 + 控制界面产品化）
 
 公开前一轮：把「系统说的话必须是真的」从口号变成可测量的门禁，并把十个
-独立后台页面收敛成同一个 Re:Footage 控制界面。
+独立后台页面收敛成同一个 NexusGate 控制界面。
 
 - **检索 golden set 扩到全量语料**：8 asset / 12 query → **40 asset / 62
   query**（`internal/repository/sqlite/retrieval_golden_corpus_test.go`），

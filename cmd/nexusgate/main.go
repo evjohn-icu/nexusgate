@@ -588,7 +588,7 @@ func runRootCommand(ctx context.Context, service *app.Service, args []string) er
 }
 
 func usage() error {
-	fmt.Fprintln(os.Stderr, `NexusGate Footage
+	fmt.Fprintln(os.Stderr, `NexusGate
 
 Usage:
   nexusgate serve [-addr 127.0.0.1:8787]

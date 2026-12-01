@@ -1,4 +1,4 @@
-# Contributing to Re:Footage (`nexusgate`)
+# Contributing to NexusGate
 
 Thanks for looking. This project has a small number of rules that are not style
 preferences — they are the reason several packages exist. This document is

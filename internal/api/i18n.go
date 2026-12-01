@@ -252,7 +252,7 @@ func mustJSON(v any) []byte {
 
 // serveLocalizedPage renders one inline page in the request's locale: it
 // resolves the locale, injects the head runtime, injects the shell, swaps the
-// <html lang>, resolves the static [[i18n:key]] markers, applies branding, and
+// <html lang>, resolves the static [[i18n:key]] markers, and
 // writes the (cached) result with Content-Type/Content-Language/Vary headers.
 func (s *Server) serveLocalizedPage(w http.ResponseWriter, r *http.Request, id pageID, source string) {
 	loc := resolveLocale(r)
@@ -273,7 +273,6 @@ func (s *Server) serveLocalizedPage(w http.ResponseWriter, r *http.Request, id p
 	page = shelledPage(page, loc)
 	page = strings.Replace(page, `lang="zh-CN"`, `lang="`+string(loc)+`"`, 1)
 	page = cat.resolveMarkers(page)
-	page = brandedPage(page)
 
 	body = []byte(page)
 	cachedPages.mu.Lock()

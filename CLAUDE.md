@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Re:Footage / `nexusgate` — a local-first video footage intelligence layer written in Go
+NexusGate — a local-first video footage intelligence layer written in Go
 (stdlib + nine direct dependencies only — `modernc.org/sqlite`,
 `github.com/coder/websocket`, `github.com/mark3labs/mcp-go`,
 `github.com/grandcat/zeroconf`, `github.com/hirochachacha/go-smb2` and

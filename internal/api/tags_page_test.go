@@ -40,7 +40,7 @@ func TestTagsPageRendersWithMarkers(t *testing.T) {
 // and failure to callout--contradicted, the summary pills ride the design
 // .state modifiers, and the three list containers keep their ids.
 func TestTagsPageSkeletonUsesDesignClasses(t *testing.T) {
-	body := brandedPage(shelledPage(tagsHTML, localeZhCN))
+	body := shelledPage(tagsHTML, localeZhCN)
 	for _, marker := range []string{
 		`<header class="pagehead">`,
 		`<div class="eyebrow">[[i18n:tags.title]]</div>`,
