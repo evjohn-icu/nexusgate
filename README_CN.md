@@ -36,6 +36,10 @@ NexusGate 为硬盘和 NAS 上的视频建立镜头级索引。你可以按画�
 检索得分用于排序，不等于确定性。结构化检索还会给出 `confirmed`（已确认）、
 `possible`（可能）、`unknown`（未知）等证据状态。
 
+## 组件与数据流
+
+![NexusGate 组件与数据流：只读素材、Hub 处理与存储、可选 Worker 和模型，以及检索入口](docs/images/architecture-cn.svg)
+
 ## 模型与隐私
 
 Hub 和索引运行在你自己的设备上。**数据是否发送到外部，取决于你启用的模型服务。**

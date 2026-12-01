@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 760" role="img" aria-labelledby="title desc" lang="en">
+<title id="title">NexusGate — Components and data flow</title>
+<desc id="desc">Read-only footage is processed by the Hub and optional Workers. Validated model output and derived files support browser, CLI and MCP search.</desc>
+<style>:root { color-scheme: light dark; } text { font-family: system-ui, sans-serif; }</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+<g fill="currentColor">
+<text x="22" y="30" font-size="23" font-weight="650">NexusGate</text>
+<text x="22" y="54" font-size="14">Indexing &amp; processing ↓    Search &amp; preview →</text>
+<text x="244" y="103" font-size="14" font-weight="650">Hub · Orchestration, validation &amp; storage</text>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="224" y="78" width="530" height="430" rx="10" stroke-dasharray="6 5"/>
+<rect x="22" y="128" width="174" height="108" rx="10"/>
+<rect x="244" y="128" width="190" height="108" rx="10"/>
+<rect x="488" y="128" width="244" height="108" rx="10"/>
+<rect x="788" y="128" width="170" height="108" rx="10" stroke-dasharray="6 5"/>
+<rect x="788" y="286" width="170" height="120" rx="10" stroke-dasharray="6 5"/>
+<rect x="488" y="286" width="244" height="92" rx="10"/>
+<rect x="244" y="414" width="220" height="72" rx="10"/>
+<rect x="510" y="414" width="222" height="72" rx="10"/>
+<rect x="22" y="574" width="174" height="112" rx="10"/>
+<rect x="244" y="574" width="488" height="112" rx="10"/>
+<rect x="788" y="574" width="170" height="112" rx="10"/>
+</g>
+<text x="39" y="157" font-size="16" font-weight="650">Source footage</text>
+<text x="39" y="185" font-size="12">Disks / NAS / mounts</text>
+<text x="39" y="212" font-size="12">Read-only; no write-back</text>
+<text x="262" y="157" font-size="16" font-weight="650">Scan &amp; job queue</text>
+<text x="262" y="185" font-size="12">Identify &amp; fingerprint files</text>
+<text x="262" y="212" font-size="12">Lease, progress &amp; retry</text>
+<text x="506" y="157" font-size="16" font-weight="650">Processing</text>
+<text x="506" y="185" font-size="12">FFmpeg: proxies, frames, audio</text>
+<text x="506" y="212" font-size="12">Analysis, shots &amp; embeddings</text>
+<text x="805" y="157" font-size="16" font-weight="650">Worker · Opt-in</text>
+<text x="805" y="185" font-size="12">Transcode / inference</text>
+<text x="805" y="212" font-size="12">Own cache; no Hub DB</text>
+<text x="805" y="315" font-size="16" font-weight="650">Models · Opt-in</text>
+<text x="805" y="343" font-size="12">Local or cloud</text>
+<text x="805" y="370" font-size="12">Speech / vision / vectors</text>
+<text x="805" y="394" font-size="12">Cloud receives inputs</text>
+<text x="506" y="315" font-size="14" font-weight="650">Validate → Stage → Commit</text>
+<text x="506" y="344" font-size="12">Validate model output before writes</text>
+<text x="506" y="365" font-size="12">Canonical data, then search indexes</text>
+<text x="262" y="441" font-size="16" font-weight="650">SQLite · Hub only</text>
+<text x="262" y="468" font-size="12">Shots, text, jobs, FTS / vectors</text>
+<text x="528" y="441" font-size="16" font-weight="650">Derived file cache</text>
+<text x="528" y="468" font-size="12">Proxies, thumbnails &amp; audio</text>
+<text x="39" y="603" font-size="16" font-weight="650">Search clients</text>
+<text x="39" y="631" font-size="12">Browser / CLI / HTTP API</text>
+<text x="39" y="656" font-size="12">Assistant → MCP</text>
+<text x="39" y="677" font-size="12">Text / reference image</text>
+<text x="262" y="603" font-size="16" font-weight="650">Hub · Search &amp; preview</text>
+<text x="262" y="631" font-size="14">Parse query → Recall → Fuse rankings → Evidence gate</text>
+<text x="262" y="657" font-size="14">Locate shot intervals; serve derived files for preview</text>
+<text x="805" y="603" font-size="16" font-weight="650">Results</text>
+<text x="805" y="631" font-size="12">Shots + time ranges</text>
+<text x="805" y="656" font-size="12">Evidence + preview</text>
+<text x="805" y="677" font-size="12">Scores indicate ranking</text>
+<g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)">
+<path d="M196 182H244"/>
+<path d="M434 182H488"/>
+<path d="M732 182H788" marker-start="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M610 236V286"/>
+<path d="M732 332H788" marker-start="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M488 332H464V392H354V414"/>
+<path d="M710 236V266H744V394H621V414"/>
+<path d="M354 486V574"/>
+<path d="M621 486V574"/>
+<path d="M196 630H244"/>
+<path d="M732 630H788"/>
+</g>
+<text x="546" y="264" font-size="12">Task output</text>
+<text x="281" y="546" font-size="12">Search data</text>
+<text x="634" y="546" font-size="12">Preview files</text>
+<text x="244" y="716" font-size="13">Workers read footage through their own mounts.</text>
+<text x="244" y="740" font-size="13">MCP accesses the Hub over HTTP, never the database or source files directly.</text>
+</g></svg>

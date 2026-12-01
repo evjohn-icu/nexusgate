@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 760" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">NexusGate — 组件与数据流</title>
+<desc id="desc">只读素材通过 Hub 和可选 Worker 处理，模型输出经校验后保存，供浏览器、CLI 和 MCP 检索。</desc>
+<style>:root { color-scheme: light dark; } text { font-family: system-ui, sans-serif; }</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>
+<g fill="currentColor">
+<text x="22" y="30" font-size="23" font-weight="650">NexusGate</text>
+<text x="22" y="54" font-size="14">素材入库与处理 ↓　检索与预览 →</text>
+<text x="244" y="103" font-size="14" font-weight="650">Hub · 调度、校验与持久化</text>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="224" y="78" width="530" height="430" rx="10" stroke-dasharray="6 5"/>
+<rect x="22" y="128" width="174" height="108" rx="10"/>
+<rect x="244" y="128" width="190" height="108" rx="10"/>
+<rect x="488" y="128" width="244" height="108" rx="10"/>
+<rect x="788" y="128" width="170" height="108" rx="10" stroke-dasharray="6 5"/>
+<rect x="788" y="286" width="170" height="120" rx="10" stroke-dasharray="6 5"/>
+<rect x="488" y="286" width="244" height="92" rx="10"/>
+<rect x="244" y="414" width="220" height="72" rx="10"/>
+<rect x="510" y="414" width="222" height="72" rx="10"/>
+<rect x="22" y="574" width="174" height="112" rx="10"/>
+<rect x="244" y="574" width="488" height="112" rx="10"/>
+<rect x="788" y="574" width="170" height="112" rx="10"/>
+</g>
+<text x="39" y="157" font-size="16" font-weight="650">原始素材</text>
+<text x="39" y="185" font-size="14">硬盘 / NAS / 挂载目录</text>
+<text x="39" y="212" font-size="14">只读访问，不写回原片</text>
+<text x="262" y="157" font-size="16" font-weight="650">扫描与任务队列</text>
+<text x="262" y="185" font-size="14">文件识别、指纹、元数据</text>
+<text x="262" y="212" font-size="14">入队、租约、进度与重试</text>
+<text x="506" y="157" font-size="16" font-weight="650">处理执行</text>
+<text x="506" y="185" font-size="14">FFmpeg：代理片 / 缩略图 / 音频</text>
+<text x="506" y="212" font-size="14">分析、镜头切分、向量生成</text>
+<text x="805" y="157" font-size="16" font-weight="650">Worker · 可选</text>
+<text x="805" y="185" font-size="14">转码 / 已授权推理</text>
+<text x="805" y="212" font-size="14">自有缓存，不访问主库</text>
+<text x="805" y="315" font-size="16" font-weight="650">模型 · 按需配置</text>
+<text x="805" y="343" font-size="14">本地环境或云端服务</text>
+<text x="805" y="370" font-size="14">语音 / 画面 / 向量</text>
+<text x="805" y="394" font-size="14">云端接收所需任务数据</text>
+<text x="506" y="315" font-size="16" font-weight="650">校验 → 暂存 → 提交</text>
+<text x="506" y="344" font-size="14">模型输出验证后才可写入</text>
+<text x="506" y="365" font-size="14">规范数据，再构建检索索引</text>
+<text x="262" y="441" font-size="16" font-weight="650">SQLite · Hub 独占</text>
+<text x="262" y="468" font-size="14">镜头、转录稿、任务及索引</text>
+<text x="528" y="441" font-size="16" font-weight="650">派生文件缓存</text>
+<text x="528" y="468" font-size="14">代理片、缩略图及音频等</text>
+<text x="39" y="603" font-size="16" font-weight="650">检索入口</text>
+<text x="39" y="631" font-size="14">浏览器 / CLI / API</text>
+<text x="39" y="656" font-size="14">AI 助手 → 只读 MCP</text>
+<text x="39" y="677" font-size="14">输入：文本 / 参考图</text>
+<text x="262" y="603" font-size="16" font-weight="650">Hub · 检索与预览服务</text>
+<text x="262" y="631" font-size="14">查询解析 → 多路召回 → 融合排序 → 证据判定</text>
+<text x="262" y="657" font-size="14">按时间段定位镜头，读取派生文件供预览</text>
+<text x="805" y="603" font-size="16" font-weight="650">返回结果</text>
+<text x="805" y="631" font-size="14">匹配镜头 + 起止时间</text>
+<text x="805" y="656" font-size="14">证据状态 + 预览</text>
+<text x="805" y="677" font-size="14">得分表示排名</text>
+<g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow)">
+<path d="M196 182H244"/>
+<path d="M434 182H488"/>
+<path d="M732 182H788" marker-start="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M610 236V286"/>
+<path d="M732 332H788" marker-start="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M488 332H464V392H354V414"/>
+<path d="M710 236V266H744V394H621V414"/>
+<path d="M354 486V574"/>
+<path d="M621 486V574"/>
+<path d="M196 630H244"/>
+<path d="M732 630H788"/>
+</g>
+<text x="546" y="264" font-size="12">处理结果</text>
+<text x="281" y="546" font-size="12">检索数据</text>
+<text x="634" y="546" font-size="12">预览文件</text>
+<text x="244" y="716" font-size="13">Worker 通过自己的挂载路径读取素材。</text>
+<text x="244" y="740" font-size="13">MCP 通过 HTTP 访问 Hub，不直接打开数据库或原片。</text>
+</g></svg>

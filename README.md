@@ -40,6 +40,10 @@ b-roll/A001_C007.mov    01:47–02:03
 Search scores indicate ranking, not certainty. Structured search also reports
 evidence states such as `confirmed`, `possible`, and `unknown`.
 
+## Components and data flow
+
+![NexusGate components and data flow: read-only footage, Hub processing and storage, optional Workers and models, and search clients](docs/images/architecture.svg)
+
 ## Models and privacy
 
 The Hub and index run on your infrastructure. **What leaves your machine
